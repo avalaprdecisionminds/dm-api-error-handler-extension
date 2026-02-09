@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="            http://maven.apache.org/POM/4.0.0            http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Exchange Organization -->
+	<groupId>3ebc293d-a9fd-44a6-ad90-1b301b6113e3</groupId>
+	<artifactId>api-error-handler</artifactId>
+	<version>1.0.16</version>
+	<packaging>mule-extension</packaging>
+
+	<name>API Error Handler</name>
+	<description>Reusable Error Handler Connector (Pure XML SDK)</description>
+
+	<properties>
+		<!-- Mule Runtime compatible with Java 8 -->
+		<mule.version>4.4.0-20250319</mule.version>
+		<mule.extensions.maven.plugin.version>1.5.0</mule.extensions.maven.plugin.version>
+
+		<!-- Java 8 -->
+		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
+
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
+	<!-- Exchange deployment -->
+	<distributionManagement>
+		<repository>
+			<id>anypoint-exchange-v3</id>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/3ebc293d-a9fd-44a6-ad90-1b301b6113e3/maven</url>
+		</repository>
+	</distributionManagement>
+
+	<dependencies>
+		<!-- Required for XML SDK extensions -->
+		<dependency>
+			<groupId>org.mule.runtime</groupId>
+			<artifactId>mule-module-extensions-xml-support</artifactId>
+			<version>${mule.version}</version>
+			<scope>provided</scope>
+		</dependency>
+		<!-- Source: https://mvnrepository.com/artifact/com.mulesoft.mule.runtime.modules/mule-module-spring-config-ee -->
+<dependency>
+    <groupId>com.mulesoft.mule.runtime.modules</groupId>
+    <artifactId>mule-module-spring-config-ee</artifactId>
+    <version>${mule.version}</version>
+    <scope>provided</scope>
+</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.mule.tools.maven</groupId>
+				<artifactId>exchange-mule-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>validate</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>exchange-pre-deploy</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>deploy</id>
+						<phase>deploy</phase>
+						<goals>
+							<goal>exchange-deploy</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<!-- Build plugin for XML SDK extension -->
+				<groupId>org.mule.runtime.plugins</groupId>
+				<artifactId>mule-extensions-maven-plugin</artifactId>
+				<version>${mule.extensions.maven.plugin.version}</version>
+				<extensions>true</extensions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<repositories>
+		<repository>
+			<id>mulesoft-releases</id>
+			<url>https://repository.mulesoft.org/releases/</url>
+		</repository>
+
+		<repository>
+			<id>anypoint-exchange-v3</id>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/3ebc293d-a9fd-44a6-ad90-1b301b6113e3/maven</url>
+		</repository>
+	</repositories>
+</project>
